@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tabela Periódica</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<h1>Tabela Periódica dos Elementos</h1>
+
+<div class="pt-wrap">
+
+  <div class="grid" id="main-grid"></div>
+
+  <div class="series-section">
+    <div class="series-label">* Lantanídeos (Período 6)</div>
+    <div class="series-row">
+      <div id="lan-grid" class="series-grid"></div>
+    </div>
+    <div class="series-label">** Actinídeos (Período 7)</div>
+    <div class="series-row">
+      <div id="act-grid" class="series-grid"></div>
+    </div>
+  </div>
+
+  <div class="legend" id="legend"></div>
+
+</div>
+
+<script>
+  function el(num, sym, name, mass, cat) {
+    return { num, sym, name, mass, cat };
+  }
+
+  const cats = {
+    alkali:     'Metal Alcalino',
+    alkaline:   'Metal Alcalino Terroso',
+    transition: 'Metal de Transição',
+    post:       'Metal Pós-Transição',
+    metalloid:  'Metaloide',
+    nonmetal:   'Não-Metal',
+    halogen:    'Halogênio',
+    noble:      'Gás Nobre',
+    lanthanide: 'Lantanídeo',
+    actinide:   'Actinídeo',
+  };
+
+  function createCell(e) {
+    const d = document.createElement('div');
+    d.className = 'cell ' + e.cat;
+    d.innerHTML = `
+      <span class="num">${e.num}</span>
+      <span class="sym">${e.sym}</span>
+      <span class="name">${e.name}</span>
+      <span class="mass">${e.mass}</span>
+    `;
+    return d;
+  }
+
+  function createEmpty() {
+    const d = document.createElement('div');
+    d.className = 'cell empty';
+    return d;
+  }
+
+  const rows = [
+    [
+      el(1,'H','Hidrogênio','1.008','nonmetal'),
+      null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,
+      el(2,'He','Hélio','4.003','noble')
+    ],
+    [
+      el(3,'Li','Lítio','6.941','alkali'),
+      el(4,'Be','Berílio','9.012','alkaline'),
+      null,null,null,null,null,null,null,null,null,null,
+      el(5,'B','Boro','10.81','metalloid'),
+      el(6,'C','Carbono','12.01','nonmetal'),
+      el(7,'N','Nitrogênio','14.01','nonmetal'),
+      el(8,'O','Oxigênio','16.00','nonmetal'),
+      el(9,'F','Flúor','19.00','halogen'),
+      el(10,'Ne','Neônio','20.18','noble')
+    ],
+    [
+      el(11,'Na','Sódio','22.99','alkali'),
+      el(12,'Mg','Magnésio','24.31','alkaline'),
+      null,null,null,null,null,null,null,null,null,null,
+      el(13,'Al','Alumínio','26.98','post'),
+      el(14,'Si','Silício','28.09','metalloid'),
+      el(15,'P','Fósforo','30.97','nonmetal'),
+      el(16,'S','Enxofre','32.07','nonmetal'),
+      el(17,'Cl','Cloro','35.45','halogen'),
+      el(18,'Ar','Argônio','39.95','noble')
+    ],
+    [
+      el(19,'K','Potássio','39.10','alkali'),
+      el(20,'Ca','Cálcio','40.08','alkaline'),
+      el(21,'Sc','Escândio','44.96','transition'),
+      el(22,'Ti','Titânio','47.87','transition'),
+      el(23,'V','Vanádio','50.94','transition'),
+      el(24,'Cr','Cromo','52.00','transition'),
+      el(25,'Mn','Manganês','54.94','transition'),
+      el(26,'Fe','Ferro','55.85','transition'),
+      el(27,'Co','Cobalto','58.93','transition'),
+      el(28,'Ni','Níquel','58.69','transition'),
+      el(29,'Cu','Cobre','63.55','transition'),
+      el(30,'Zn','Zinco','65.38','transition'),
+      el(31,'Ga','Gálio','69.72','post'),
+      el(32,'Ge','Germânio','72.63','metalloid'),
+      el(33,'As','Arsênio','74.92','metalloid'),
+      el(34,'Se','Selênio','78.97','nonmetal'),
+      el(35,'Br','Bromo','79.90','halogen'),
+      el(36,'Kr','Criptônio','83.80','noble')
+    ],
+    [
+      el(37,'Rb','Rubídio','85.47','alkali'),
+      el(38,'Sr','Estrôncio','87.62','alkaline'),
+      el(39,'Y','Ítrio','88.91','transition'),
+      el(40,'Zr','Zircônio','91.22','transition'),
+      el(41,'Nb','Nióbio','92.91','transition'),
+      el(42,'Mo','Molibdênio','95.96','transition'),
+      el(43,'Tc','Tecnécio','(98)','transition'),
+      el(44,'Ru','Rutênio','101.1','transition'),
+      el(45,'Rh','Ródio','102.9','transition'),
+      el(46,'Pd','Paládio','106.4','transition'),
+      el(47,'Ag','Prata','107.9','transition'),
+      el(48,'Cd','Cádmio','112.4','transition'),
+      el(49,'In','Índio','114.8','post'),
+      el(50,'Sn','Estanho','118.7','post'),
+      el(51,'Sb','Antimônio','121.8','metalloid'),
+      el(52,'Te','Telúrio','127.6','metalloid'),
+      el(53,'I','Iodo','126.9','halogen'),
+      el(54,'Xe','Xenônio','131.3','noble')
+    ],
+    [
+      el(55,'Cs','Césio','132.9','alkali'),
+      el(56,'Ba','Bário','137.3','alkaline'),
+      {num:'57–71', sym:'Lan*', name:'Lantanídeos', mass:'', cat:'lanthanide'},
+      el(72,'Hf','Háfnio','178.5','transition'),
+      el(73,'Ta','Tântalo','180.9','transition'),
+      el(74,'W','Tungstênio','183.8','transition'),
+      el(75,'Re','Rênio','186.2','transition'),
+      el(76,'Os','Ósmio','190.2','transition'),
+      el(77,'Ir','Irídio','192.2','transition'),
+      el(78,'Pt','Platina','195.1','transition'),
+      el(79,'Au','Ouro','197.0','transition'),
+      el(80,'Hg','Mercúrio','200.6','transition'),
+      el(81,'Tl','Tálio','204.4','post'),
+      el(82,'Pb','Chumbo','207.2','post'),
+      el(83,'Bi','Bismuto','209.0','post'),
+      el(84,'Po','Polônio','(209)','post'),
+      el(85,'At','Ástato','(210)','halogen'),
+      el(86,'Rn','Radônio','(222)','noble')
+    ],
+    [
+      el(87,'Fr','Frâncio','(223)','alkali'),
+      el(88,'Ra','Rádio','(226)','alkaline'),
+      {num:'89–103', sym:'Act**', name:'Actinídeos', mass:'', cat:'actinide'},
+      el(104,'Rf','Rutherfórdio','(267)','transition'),
+      el(105,'Db','Dúbnio','(268)','transition'),
+      el(106,'Sg','Seabórgio','(271)','transition'),
+      el(107,'Bh','Bóhrio','(272)','transition'),
+      el(108,'Hs','Hássio','(270)','transition'),
+      el(109,'Mt','Meitnério','(278)','transition'),
+      el(110,'Ds','Darmstádtio','(281)','transition'),
+      el(111,'Rg','Roentgênio','(282)','transition'),
+      el(112,'Cn','Copernício','(285)','transition'),
+      el(113,'Nh','Nihônio','(286)','post'),
+      el(114,'Fl','Fleróvio','(289)','post'),
+      el(115,'Mc','Moscóvio','(290)','post'),
+      el(116,'Lv','Livermório','(293)','post'),
+      el(117,'Ts','Tenesso','(294)','halogen'),
+      el(118,'Og','Oganessônio','(294)','noble')
+    ]
+  ];
+
+  const mainGrid = document.getElementById('main-grid');
+  rows.forEach(row => {
+    row.forEach(e => {
+      if (e === null) mainGrid.appendChild(createEmpty());
+      else mainGrid.appendChild(createCell(e));
+    });
+  });
+
+  const lanthanides = [
+    el(57,'La','Lantânio','138.9','lanthanide'),
+    el(58,'Ce','Cério','140.1','lanthanide'),
+    el(59,'Pr','Praseodímio','140.9','lanthanide'),
+    el(60,'Nd','Neodímio','144.2','lanthanide'),
+    el(61,'Pm','Promécio','(145)','lanthanide'),
+    el(62,'Sm','Samário','150.4','lanthanide'),
+    el(63,'Eu','Európio','152.0','lanthanide'),
+    el(64,'Gd','Gadolínio','157.3','lanthanide'),
+    el(65,'Tb','Térbio','158.9','lanthanide'),
+    el(66,'Dy','Dispróssio','162.5','lanthanide'),
+    el(67,'Ho','Hólmio','164.9','lanthanide'),
+    el(68,'Er','Érbio','167.3','lanthanide'),
+    el(69,'Tm','Túlio','168.9','lanthanide'),
+    el(70,'Yb','Itérbio','173.0','lanthanide'),
+    el(71,'Lu','Lutécio','175.0','lanthanide'),
+  ];
+
+  const actinides = [
+    el(89,'Ac','Actínio','(227)','actinide'),
+    el(90,'Th','Tório','232.0','actinide'),
+    el(91,'Pa','Protactínio','231.0','actinide'),
+    el(92,'U','Urânio','238.0','actinide'),
+    el(93,'Np','Netúnio','(237)','actinide'),
+    el(94,'Pu','Plutônio','(244)','actinide'),
+    el(95,'Am','Amerício','(243)','actinide'),
+    el(96,'Cm','Cúrio','(247)','actinide'),
+    el(97,'Bk','Berkélio','(247)','actinide'),
+    el(98,'Cf','Califórnio','(251)','actinide'),
+    el(99,'Es','Einstênio','(252)','actinide'),
+    el(100,'Fm','Férmio','(257)','actinide'),
+    el(101,'Md','Mendelévio','(258)','actinide'),
+    el(102,'No','Nobélio','(259)','actinide'),
+    el(103,'Lr','Laurêncio','(266)','actinide'),
+  ];
+
+  const lanGrid = document.getElementById('lan-grid');
+  lanthanides.forEach(e => lanGrid.appendChild(createCell(e)));
+
+  const actGrid = document.getElementById('act-grid');
+  actinides.forEach(e => actGrid.appendChild(createCell(e)));
+
+  const legColors = {
+    alkali:     '#FAECE7', alkaline:   '#FAEEDA', transition: '#E6F1FB',
+    post:       '#EAF3DE', metalloid:  '#E1F5EE', nonmetal:   '#FCEBEB',
+    halogen:    '#FDE8E4', noble:      '#F1EFE8', lanthanide: '#EEEDFE',
+    actinide:   '#FBEAF0',
+  };
+  const legBorder = {
+    alkali:     '#D85A30', alkaline:   '#EF9F27', transition: '#378ADD',
+    post:       '#639922', metalloid:  '#1D9E75', nonmetal:   '#E24B4A',
+    halogen:    '#993C1D', noble:      '#888780', lanthanide: '#7F77DD',
+    actinide:   '#D4537E',
+  };
+
+  const legend = document.getElementById('legend');
+  Object.entries(cats).forEach(([k, v]) => {
+    const item = document.createElement('div');
+    item.className = 'leg-item';
+    item.innerHTML = `
+      <div class="leg-box" style="background:${legColors[k]};border-color:${legBorder[k]};"></div>
+      <span>${v}</span>
+    `;
+    legend.appendChild(item);
+  });
+</script>
+
+</body>
+</html>

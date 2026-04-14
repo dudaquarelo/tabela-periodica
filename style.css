@@ -1,0 +1,178 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #222;
+  padding: 1rem;
+}
+
+h1 {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: #222;
+}
+
+.pt-wrap {
+  overflow-x: auto;
+  padding-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(52px, 1fr));
+  gap: 2px;
+  min-width: 980px;
+}
+
+.cell {
+  border-radius: 4px;
+  padding: 3px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  cursor: default;
+}
+
+.cell.empty {
+  background: transparent;
+  border: none;
+}
+
+.num {
+  font-size: 8px;
+  align-self: flex-start;
+  opacity: 0.75;
+}
+
+.sym {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.name {
+  font-size: 7px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.mass {
+  font-size: 7px;
+  opacity: 0.65;
+}
+
+.alkali {
+  background: #FAECE7;
+  color: #4A1B0C;
+  border: 0.5px solid #D85A30;
+}
+
+.alkaline {
+  background: #FAEEDA;
+  color: #412402;
+  border: 0.5px solid #EF9F27;
+}
+
+.transition {
+  background: #E6F1FB;
+  color: #042C53;
+  border: 0.5px solid #378ADD;
+}
+
+.post {
+  background: #EAF3DE;
+  color: #173404;
+  border: 0.5px solid #639922;
+}
+
+.metalloid {
+  background: #E1F5EE;
+  color: #04342C;
+  border: 0.5px solid #1D9E75;
+}
+
+.nonmetal {
+  background: #FCEBEB;
+  color: #501313;
+  border: 0.5px solid #E24B4A;
+}
+
+.halogen {
+  background: #FDE8E4;
+  color: #4A1B0C;
+  border: 0.5px solid #993C1D;
+}
+
+.noble {
+  background: #F1EFE8;
+  color: #2C2C2A;
+  border: 0.5px solid #888780;
+}
+
+.lanthanide {
+  background: #EEEDFE;
+  color: #26215C;
+  border: 0.5px solid #7F77DD;
+}
+
+.actinide {
+  background: #FBEAF0;
+  color: #4B1528;
+  border: 0.5px solid #D4537E;
+}
+
+.series-section {
+  margin-top: 8px;
+  min-width: 980px;
+}
+
+.series-label {
+  font-size: 10px;
+  color: #555;
+  margin: 4px 0 2px 2px;
+}
+
+.series-row {
+  display: flex;
+  gap: 2px;
+}
+
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(52px, 1fr));
+  gap: 2px;
+  flex: 1;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  min-width: 980px;
+}
+
+.leg-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #333;
+}
+
+.leg-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 0.5px solid #aaa;
+  flex-shrink: 0;
+}
